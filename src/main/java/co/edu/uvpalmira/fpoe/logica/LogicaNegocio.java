@@ -30,9 +30,14 @@ public class LogicaNegocio {
     
      //en bases de datos va ser=insert tabla values()
     //podemos dejar dos funciones con el mismo nombre solo si reciben diferentes parametros 
+    
     public void agregar(TipoProducto tp){
         this.tipoProductos.add(tp);}
-        
+    
+    public void agregar(Asesor a){
+        this.asesores.add(a);
+        }
+    
     public void agregar(Categoria ct)throws Exception{
         for(Categoria categoria_i:categorias){
             if(categoria_i.getCodigo()==ct.getCodigo())

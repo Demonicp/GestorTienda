@@ -1,6 +1,8 @@
 package co.edu.uvpalmira.fpoe.app;
 
 
+import co.edu.uvpalmira.fpoe.iu.NewJDialog;
+import co.edu.uvpalmira.fpoe.logica.LogicaNegocio;
 import co.edu.uvpalmira.fpoe.modelo.Asesor;
 import co.edu.uvpalmira.fpoe.modelo.Asesor;
 import co.edu.uvpalmira.fpoe.modelo.Categoria;
@@ -22,7 +24,9 @@ import co.edu.uvpalmira.fpoe.modelo.TipoProducto;
  */
 public class app {
     // Creación de clientes
-
+     public static void main(String[] args) throws Exception {
+        // TODO code application logic here
+   
     Cliente cliente1 = new Cliente("cliente1@email.com", 1001, "Juan", "Pérez", "123456789");
     Cliente cliente2 = new Cliente("cliente2@email.com", 1002, "Ana", "Gómez", "987654321");
     Cliente cliente3 = new Cliente("cliente3@email.com", 1003, "Carlos", "Rodríguez", "456123789");
@@ -50,8 +54,29 @@ public class app {
     /**
      * @param args the command line arguments
      */
-    public static void main(String[] args) {
-        // TODO code application logic here
+            //Creación de la lógica
+        LogicaNegocio logicaNegocio = new LogicaNegocio();
+        
+        //Agregar los objetos creados a la lógica
+        logicaNegocio.agregar(cliente1);
+        logicaNegocio.agregar(cliente2);
+        logicaNegocio.agregar(cliente3);
+        logicaNegocio.agregar(asesor1);
+        logicaNegocio.agregar(asesor2);
+        logicaNegocio.agregar(tipoTecnologia);
+        logicaNegocio.agregar( categoriaComputadores );
+        logicaNegocio.agregar(categoriaTelevisores );
+        logicaNegocio.agregar(categoriaSonido);
+        logicaNegocio.agregar(producto1);
+        logicaNegocio.agregar(producto2);
+        logicaNegocio.agregar(producto3);
+        logicaNegocio.agregar(producto4);
+        logicaNegocio.agregar(producto5);
+        
+        
+        new NewJDialog(logicaNegocio).setVisible(true);
+    
+    
     }
 
 }
