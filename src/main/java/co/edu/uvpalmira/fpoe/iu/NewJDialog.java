@@ -9,6 +9,8 @@ import co.edu.uvpalmira.fpoe.modelo.Compra;
 import co.edu.uvpalmira.fpoe.modelo.Producto;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.LinkedList;
+import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.JOptionPane;
@@ -19,6 +21,7 @@ import javax.swing.JOptionPane;
  */
 public class NewJDialog extends javax.swing.JDialog {
     private LogicaNegocio logicaNegocio;
+   
     /**
      * Creates new form NewJDialog
      */
@@ -28,6 +31,7 @@ public class NewJDialog extends javax.swing.JDialog {
         initComponents();
    
         this.BuscarTresPuntos.addActionListener(new ManejadorEventosBuscarProducto());
+        this.comprar.addActionListener(new ManejadorEventosAgregarCompra());
     }
 
     /**
@@ -43,7 +47,7 @@ public class NewJDialog extends javax.swing.JDialog {
         jTable1 = new javax.swing.JTable();
         jFormattedTextField6 = new javax.swing.JFormattedTextField();
         BuscarTresPuntos = new javax.swing.JButton();
-        jButton2 = new javax.swing.JButton();
+        comprar = new javax.swing.JButton();
         jLabel1 = new javax.swing.JLabel();
         Campo_codigo = new javax.swing.JFormattedTextField();
         jLabel2 = new javax.swing.JLabel();
@@ -54,9 +58,9 @@ public class NewJDialog extends javax.swing.JDialog {
         jLabel5 = new javax.swing.JLabel();
         jLabel6 = new javax.swing.JLabel();
         jLabel7 = new javax.swing.JLabel();
-        jFormattedTextField5 = new javax.swing.JFormattedTextField();
-        jFormattedTextField7 = new javax.swing.JFormattedTextField();
-        jFormattedTextField8 = new javax.swing.JFormattedTextField();
+        valorSinIva = new javax.swing.JFormattedTextField();
+        valorIva = new javax.swing.JFormattedTextField();
+        compraTotal = new javax.swing.JFormattedTextField();
         jSpinner1 = new javax.swing.JSpinner();
         jLabel8 = new javax.swing.JLabel();
 
@@ -88,10 +92,10 @@ public class NewJDialog extends javax.swing.JDialog {
             }
         });
 
-        jButton2.setText("Comprar");
-        jButton2.addActionListener(new java.awt.event.ActionListener() {
+        comprar.setText("Comprar");
+        comprar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton2ActionPerformed(evt);
+                comprarActionPerformed(evt);
             }
         });
 
@@ -128,21 +132,21 @@ public class NewJDialog extends javax.swing.JDialog {
 
         jLabel7.setText("Valor iva      :");
 
-        jFormattedTextField5.addActionListener(new java.awt.event.ActionListener() {
+        valorSinIva.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jFormattedTextField5ActionPerformed(evt);
+                valorSinIva(evt);
             }
         });
 
-        jFormattedTextField7.addActionListener(new java.awt.event.ActionListener() {
+        valorIva.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jFormattedTextField7ActionPerformed(evt);
+                valorIvaActionPerformed(evt);
             }
         });
 
-        jFormattedTextField8.addActionListener(new java.awt.event.ActionListener() {
+        compraTotal.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jFormattedTextField8ActionPerformed(evt);
+                compraTotalActionPerformed(evt);
             }
         });
 
@@ -184,7 +188,7 @@ public class NewJDialog extends javax.swing.JDialog {
                         .addGap(24, 24, 24)
                         .addComponent(jSpinner1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(114, 114, 114)
-                        .addComponent(jButton2)
+                        .addComponent(comprar)
                         .addGap(0, 0, Short.MAX_VALUE)))
                 .addContainerGap())
             .addGroup(layout.createSequentialGroup()
@@ -195,9 +199,9 @@ public class NewJDialog extends javax.swing.JDialog {
                         .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 77, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(71, 71, 71)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jFormattedTextField7, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jFormattedTextField5, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jFormattedTextField8, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                            .addComponent(valorIva, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(valorSinIva, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(compraTotal, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)))
                     .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 85, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
@@ -223,30 +227,30 @@ public class NewJDialog extends javax.swing.JDialog {
                         .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addGap(81, 81, 81)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jButton2)
+                    .addComponent(comprar)
                     .addComponent(jLabel5)
                     .addComponent(jSpinner1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(60, 60, 60)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jFormattedTextField5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(valorSinIva, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel7)
-                    .addComponent(jFormattedTextField7, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(valorIva, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel6)
-                    .addComponent(jFormattedTextField8, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(compraTotal, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(80, Short.MAX_VALUE))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
+    private void comprarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_comprarActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jButton2ActionPerformed
+    }//GEN-LAST:event_comprarActionPerformed
 
     private void BuscarTresPuntos(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BuscarTresPuntos
         // TODO add your handling code here:
@@ -264,21 +268,21 @@ public class NewJDialog extends javax.swing.JDialog {
         // TODO add your handling code here:
     }//GEN-LAST:event_campo_descripcionActionPerformed
 
-    private void jFormattedTextField5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jFormattedTextField5ActionPerformed
+    private void valorSinIva(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_valorSinIva
         // TODO add your handling code here:
-    }//GEN-LAST:event_jFormattedTextField5ActionPerformed
+    }//GEN-LAST:event_valorSinIva
 
     private void jFormattedTextField6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jFormattedTextField6ActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_jFormattedTextField6ActionPerformed
 
-    private void jFormattedTextField7ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jFormattedTextField7ActionPerformed
+    private void valorIvaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_valorIvaActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jFormattedTextField7ActionPerformed
+    }//GEN-LAST:event_valorIvaActionPerformed
 
-    private void jFormattedTextField8ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jFormattedTextField8ActionPerformed
+    private void compraTotalActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_compraTotalActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jFormattedTextField8ActionPerformed
+    }//GEN-LAST:event_compraTotalActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
@@ -286,11 +290,9 @@ public class NewJDialog extends javax.swing.JDialog {
     private javax.swing.JFormattedTextField CampoValor;
     private javax.swing.JFormattedTextField Campo_codigo;
     private javax.swing.JFormattedTextField campo_descripcion;
-    private javax.swing.JButton jButton2;
-    private javax.swing.JFormattedTextField jFormattedTextField5;
+    private javax.swing.JFormattedTextField compraTotal;
+    private javax.swing.JButton comprar;
     private javax.swing.JFormattedTextField jFormattedTextField6;
-    private javax.swing.JFormattedTextField jFormattedTextField7;
-    private javax.swing.JFormattedTextField jFormattedTextField8;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
@@ -302,6 +304,8 @@ public class NewJDialog extends javax.swing.JDialog {
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JSpinner jSpinner1;
     private javax.swing.JTable jTable1;
+    private javax.swing.JFormattedTextField valorIva;
+    private javax.swing.JFormattedTextField valorSinIva;
     // End of variables declaration//GEN-END:variables
         public class ManejadorEventosBuscarProducto implements ActionListener {
         @Override
@@ -319,7 +323,33 @@ public class NewJDialog extends javax.swing.JDialog {
         }
     }
    
-    
+    public class ManejadorEventosAgregarCompra implements ActionListener {
+    private Compra compra =  new Compra();
 
-}
+
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            try {
+                long codigo = (long) Campo_codigo.getValue();  // Convierte el código (introducido por el usuario) de la prenda a entero.
+                Producto producto = logicaNegocio.buscarProducto((int)codigo);
+                compra.agregarCompra(producto);
+                //Falta actualizar los demas valores (valor sin iva, valor iva, valor compra)
+                //Borrar los campos con la informacion del producto agregado
+                valorIva.setValue(producto.valorIva());
+                valorSinIva.setValue(producto.getValorSinIva());
+                compraTotal.setValue(compra.totalApagar());
+                campo_descripcion.setText("");
+                CampoValor.setValue(0);
+            } catch (Exception ex) {
+                JOptionPane.showMessageDialog(rootPane, ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+                Logger.getLogger(NewJDialog.class.getName()).log(Level.SEVERE, null, ex);
+            }
+            
+        }
+
+    }
+    
+    }
+
+
 

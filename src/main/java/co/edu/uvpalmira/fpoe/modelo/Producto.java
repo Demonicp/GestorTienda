@@ -43,7 +43,10 @@ public class Producto {
     public TipoProducto getTipoProducto() {
         return tipoProducto;
     }
-
+    public int valorIva(){
+        return (int)(this.valorSinIva +(this.valorSinIva * this.tipoProducto.getPorcentajeIva()));
+        
+    }
     public int valorAPagar() {
         return (int) (this.valorSinIva + (this.valorSinIva * this.tipoProducto.getPorcentajeIva()) - (this.valorSinIva * this.categoria.getPorcentajeDescuento()));
     }
