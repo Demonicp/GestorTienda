@@ -369,7 +369,7 @@ public class NewJDialog extends javax.swing.JDialog {
         }
 
     }
-     public class ManejadorEventosComprar implements ActionListener {
+    public class ManejadorEventosComprar implements ActionListener {
     private Compra compra =  new Compra();
 
 
@@ -382,7 +382,7 @@ public class NewJDialog extends javax.swing.JDialog {
                 compraTotal.setValue(0);
                 campo_descripcion.setText("");
                 CampoValor.setValue(0);
-                 JOptionPane.showMessageDialog(null, "Compra realizada", "Confirmación", JOptionPane.INFORMATION_MESSAGE);
+                JOptionPane.showMessageDialog(null, "Compra realizada", "Confirmación", JOptionPane.INFORMATION_MESSAGE);
             } catch (Exception ex) {
                 JOptionPane.showMessageDialog(rootPane, ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
                 Logger.getLogger(NewJDialog.class.getName()).log(Level.SEVERE, null, ex);
