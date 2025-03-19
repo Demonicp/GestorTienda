@@ -32,6 +32,7 @@ public class NewJDialog extends javax.swing.JDialog {
    
         this.BuscarTresPuntos.addActionListener(new ManejadorEventosBuscarProducto());
         this.comprar.addActionListener(new ManejadorEventosAgregarCompra());
+        this.comprar1.addActionListener(new ManejadorEventosComprar());
     }
 
     /**
@@ -359,6 +360,29 @@ public class NewJDialog extends javax.swing.JDialog {
                 compraTotal.setValue(compra.totalApagar());
                 campo_descripcion.setText("");
                 CampoValor.setValue(0);
+                 JOptionPane.showMessageDialog(null, "Se ha agregado el producto a la compra.", "Confirmación", JOptionPane.INFORMATION_MESSAGE);
+            } catch (Exception ex) {
+                JOptionPane.showMessageDialog(rootPane, ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+                Logger.getLogger(NewJDialog.class.getName()).log(Level.SEVERE, null, ex);
+            }
+            
+        }
+
+    }
+     public class ManejadorEventosComprar implements ActionListener {
+    private Compra compra =  new Compra();
+
+
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            try {
+                
+                valorIva.setValue(0);
+                valorSinIva.setValue(0);
+                compraTotal.setValue(0);
+                campo_descripcion.setText("");
+                CampoValor.setValue(0);
+                 JOptionPane.showMessageDialog(null, "Compra realizada", "Confirmación", JOptionPane.INFORMATION_MESSAGE);
             } catch (Exception ex) {
                 JOptionPane.showMessageDialog(rootPane, ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
                 Logger.getLogger(NewJDialog.class.getName()).log(Level.SEVERE, null, ex);
