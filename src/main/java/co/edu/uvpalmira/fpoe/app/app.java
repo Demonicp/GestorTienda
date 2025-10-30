@@ -25,7 +25,7 @@ import co.edu.uvpalmira.fpoe.modelo.TipoProducto;
 public class app {
     // Creación de clientes
      public static void main(String[] args) throws Exception {
-        // TODO code application logic here
+        
    
     Cliente cliente1 = new Cliente("cliente1@email.com", 1001, "Juan", "Pérez", "123456789");
     Cliente cliente2 = new Cliente("cliente2@email.com", 1002, "Ana", "Gómez", "987654321");
